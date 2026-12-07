@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="날짜와 금액을 직접 입력해 한 달 지출을 확인하는 쓸모산책 무료 가계부입니다.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <title>한 달 지출 가계부 | 쓸모산책</title>
+  <link rel="canonical" href="https://flowmateworks-ux.github.io/ssulmo-life-tools/monthly-ledger.html">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ledger { width: min(100% - 2rem, 45rem); margin: 0 auto; padding: 2.5rem 0 4rem; }
+    .ledger h1 { margin: 0 0 .5rem; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+    .ledger h2 { margin: 0; font-size: 1.25rem; }
+    .ledger .intro { margin: 0 0 1.5rem; color: #4d655b; }
+    .ledger .tool-card { margin-top: 1rem; }
+    .ledger-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin: .9rem 0; }
+    .ledger label { display: grid; gap: .35rem; font-size: .92rem; font-weight: 700; }
+    .ledger input, .ledger select { width: 100%; min-width: 0; min-height: 2.75rem; border: 1px solid #9aafa7; border-radius: .5rem; padding: .45rem .65rem; background: #fff; color: inherit; font: inherit; }
+    .ledger select { width: auto; max-width: 100%; }
+    .ledger button { font: inherit; font-weight: 700; cursor: pointer; }
+    .ledger button:focus-visible, .ledger select:focus-visible { outline: 3px solid #75c9bd; outline-offset: 3px; }
+    .ledger .primary-btn { border: 1px solid #167568; }
+    .ledger-header nav a:last-child { display: inline; }
+    .ledger .error { color: #a33220; margin: .65rem 0 0; }
+    .ledger-summary { display: flex; justify-content: space-between; align-items: start; gap: .65rem; flex-wrap: wrap; }
+    .ledger-total { display: block; margin: .65rem 0 .8rem; font-size: clamp(1.5rem, 6vw, 2.2rem); font-weight: 750; overflow-wrap: anywhere; }
+    .ledger-entries { list-style: none; margin: 0; padding: 0; }
+    .ledger-entries li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .55rem; border-top: 1px solid #e1e9df; padding: .5rem 0; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .ledger-remove { padding: .45rem .55rem; color: #37534a; background: #fff; border: 1px solid #a0ada5; border-radius: .45rem; }
+    .ledger .empty { margin: .5rem 0 0; color: #4d655b; }
+    @media (max-width: 31rem) {
+      .ledger { padding-top: 1.5rem; }
+      .ledger input, .ledger select { font-size: 1rem; }
+      .ledger-fields { grid-template-columns: 1fr; }
+      .ledger-entries li { grid-template-columns: minmax(0, 1fr) auto; }
+      .ledger-remove { grid-column: 2; grid-row: 1 / span 2; }
+    }
+  </style>
+  <script defer src="monthly-ledger.js"></script>
+</head>
+<body>
+  <header class="site-header ledger-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="logo" aria-label="쓸모산책 홈"><span class="logo-mark">쓸</span><span>쓸모산책</span></a>
+      <nav aria-label="주 메뉴"><a href="./index.html#tools">무료 도구</a></nav>
+    </div>
+  </header>
+  <main class="ledger">
+    <h1>한 달 지출 가계부</h1>
+    <p class="intro">날짜와 금액을 입력하면 월별 지출을 합산합니다. 내역은 이 화면에서만 유지되며, 새로고침하거나 나가면 사라집니다.</p>
+    <section class="tool-card" aria-labelledby="expense-title">
+      <h2 id="expense-title">지출 추가</h2>
+      <form id="expense-form" autocomplete="off" novalidate>
+        <div class="ledger-fields">
+          <label for="expense-date">지출 날짜<input id="expense-date" type="date" required aria-describedby="expense-error"></label>
+          <label for="expense-amount">금액 (원)<input id="expense-amount" type="text" inputmode="numeric" maxlength="26" placeholder="예: 23,500" required aria-describedby="expense-error"></label>
+        </div>
+        <button class="primary-btn" type="submit">지출 추가</button>
+      </form>
+      <p id="expense-error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="tool-card" aria-labelledby="total-title">
+      <div class="ledger-summary">
+        <h2 id="total-title">월 지출 합계</h2>
+        <label for="expense-month">조회 월<select id="expense-month"></select></label>
+      </div>
+      <output id="expense-total" class="ledger-total" aria-live="polite">0원</output>
+      <p id="expense-empty" class="empty">이 달에 입력한 지출이 없습니다.</p>
+      <ul id="expense-entries" class="ledger-entries" aria-label="선택한 달의 지출 내역"></ul>
+    </section>
+  </main>
+</body>
+</html>
