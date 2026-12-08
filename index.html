@@ -22,7 +22,7 @@
   "sameAs": ["https://blog.naver.com/sseulmo_walk"]
 }
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=tool-layout-20261208">
 <!-- Google Analytics 4: 쓸모산책 방문 분석 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PPQ2GPLR77"></script>
 <script>
@@ -34,10 +34,10 @@
 <script src="app.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#tools">계산기 바로가기</a>
+<a class="skip-link" href="#tools">무료 도구 바로가기</a>
 <header class="site-header"><div class="container header-inner">
 <a href="./" class="logo" aria-label="쓸모산책 홈"><span class="logo-mark">쓸</span><span>쓸모산책</span></a>
-<nav aria-label="주 메뉴"><a href="#tools">무료 계산기</a><a href="#help">이용 안내</a><a href="about.html">소개</a></nav>
+<nav aria-label="주 메뉴"><a href="#tools">무료 도구</a><a href="#help">이용 안내</a><a href="about.html">소개</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="container">
@@ -50,14 +50,28 @@
 </div></section>
 <section id="tools" class="tools-section"><div class="container">
 <div class="section-top"><div><div class="section-kicker">FREE TOOLS</div><h2>필요한 무료 도구를 골라보세요</h2><p>숫자를 입력하고 결과를 바로 확인하세요.</p></div><span class="count-tag">5가지 무료 도구</span></div>
-<article class="tool-card" aria-labelledby="monthly-ledger-title" style="margin-bottom:24px">
-  <h3 id="monthly-ledger-title">한 달 지출 가계부</h3>
-  <p class="card-desc">날짜와 지출 금액을 입력해 월별 합계를 확인하세요.</p>
-  <a class="primary-btn" href="monthly-ledger.html" style="align-self:start">가계부 바로 사용하기 <span aria-hidden="true">→</span></a>
-</article>
-<div class="tool-nav" aria-label="계산기로 이동"><a href="#salary"><span>01</span> 월급 배분</a><a href="#fixed"><span>02</span> 고정비</a><a href="#savings"><span>03</span> 저축 목표</a><a href="#subscription"><span>04</span> 구독료 절약</a></div>
-<div class="tool-grid">
-<article class="tool-card feature" id="salary"><div class="card-top"><div class="card-icon mint" aria-hidden="true">₩</div><div class="card-index">01 / MONTHLY PLAN</div></div><h3>월급 배분 계산기</h3><p class="card-desc">받은 월급을 생활비·저축·투자에 나눠 보세요.</p>
+<section class="tool-group" aria-labelledby="spending-tools-title">
+  <h3 id="spending-tools-title">지출 확인</h3>
+  <div class="tool-card ledger-feature">
+    <div class="ledger-feature-copy">
+      <h4>한 달 지출 가계부</h4>
+      <p class="card-desc">날짜와 금액을 넣고 월별 지출 합계를 확인하세요.</p>
+    </div>
+    <a class="primary-btn" href="monthly-ledger.html">가계부 바로 사용하기 <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+<section class="tool-group" aria-labelledby="calculator-tools-title">
+  <h3 id="calculator-tools-title">생활비 계산기</h3>
+  <nav aria-label="계산기로 이동">
+    <ul class="calculator-links">
+      <li><a href="#salary"><span><strong>월급 배분</strong><small>생활비·저축·투자 몫 나누기</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#fixed"><span><strong>월 고정비</strong><small>매달 나가는 돈 더하기</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#savings"><span><strong>저축 목표</strong><small>목표까지 걸리는 기간 계산하기</small></span><span aria-hidden="true">→</span></a></li>
+      <li><a href="#subscription"><span><strong>구독료 절약</strong><small>구독료를 줄이면 얼마 아끼는지 보기</small></span><span aria-hidden="true">→</span></a></li>
+    </ul>
+  </nav>
+  <div class="tool-grid calculator-details">
+<article class="tool-card feature" id="salary"><div class="card-top"><div class="card-icon mint" aria-hidden="true">₩</div><div class="card-index">01 / MONTHLY PLAN</div></div><h4>월급 배분 계산기</h4><p class="card-desc">받은 월급을 생활비·저축·투자에 나눠 보세요.</p>
 <div class="fields">
 <label for="pay">월 실수령액 <span>원</span></label><input id="pay" inputmode="numeric" type="number" min="0" step="10000" value="2800000">
 <div class="two-fields"><div><label for="living">생활비 <span>원</span></label><input id="living" inputmode="numeric" type="number" min="0" step="10000" value="1200000"></div><div><label for="saving">저축 <span>원</span></label><input id="saving" inputmode="numeric" type="number" min="0" step="10000" value="900000"></div></div>
@@ -65,19 +79,20 @@
 </div>
 <div class="output main-output" aria-live="polite"><div class="result-label" id="salaryLabel">아직 배분하지 않은 금액</div><strong id="salaryResult">200,000원</strong><div class="distribution" id="distribution" role="img" aria-label="월급 배분 비율"></div><div class="output-sub" id="salaryDetails">배분 금액과 남은 금액을 비교해 보세요.</div></div>
 </article>
-<article class="tool-card" id="fixed"><div class="card-top"><div class="card-icon lavender" aria-hidden="true">≋</div><div class="card-index">02 / FIXED COST</div></div><h3>월 고정비 계산기</h3><p class="card-desc">매달 빠져나가는 비용이 얼마인지 확인해 보세요.</p>
+<article class="tool-card" id="fixed"><div class="card-top"><div class="card-icon lavender" aria-hidden="true">≋</div><div class="card-index">02 / FIXED COST</div></div><h4>월 고정비 계산기</h4><p class="card-desc">매달 빠져나가는 비용이 얼마인지 확인해 보세요.</p>
 <div class="fields"><div class="two-fields"><div><label for="rent">주거비 <span>원</span></label><input id="rent" inputmode="numeric" type="number" min="0" value="400000"></div><div><label for="phone">통신비 <span>원</span></label><input id="phone" inputmode="numeric" type="number" min="0" value="60000"></div></div><div class="two-fields"><div><label for="insurance">보험료 <span>원</span></label><input id="insurance" inputmode="numeric" type="number" min="0" value="100000"></div><div><label for="subs">구독료 <span>원</span></label><input id="subs" inputmode="numeric" type="number" min="0" value="30000"></div></div><label for="other">기타 고정비 <span>원</span></label><input id="other" inputmode="numeric" type="number" min="0" value="0"></div>
 <div class="output" aria-live="polite"><div class="result-label">월 고정비 합계</div><strong id="costResult">590,000원</strong><div class="output-sub" id="yearResult">1년이면 7,080,000원</div></div>
 </article>
-<article class="tool-card" id="savings"><div class="card-top"><div class="card-icon peach-bg" aria-hidden="true">◎</div><div class="card-index">03 / SAVING GOAL</div></div><h3>목표 저축 기간 계산기</h3><p class="card-desc">매달 얼마씩 모으면 목표에 도달할까요?</p>
+<article class="tool-card" id="savings"><div class="card-top"><div class="card-icon peach-bg" aria-hidden="true">◎</div><div class="card-index">03 / SAVING GOAL</div></div><h4>목표 저축 기간 계산기</h4><p class="card-desc">매달 얼마씩 모으면 목표에 도달할까요?</p>
 <div class="fields"><label for="goal">목표 금액 <span>원</span></label><input id="goal" inputmode="numeric" type="number" min="0" value="10000000"><label for="saved">현재 모은 금액 <span>원</span></label><input id="saved" inputmode="numeric" type="number" min="0" value="1000000"><label for="monthly">매달 저축할 금액 <span>원</span></label><input id="monthly" inputmode="numeric" type="number" min="0" value="500000"></div>
 <div class="output" aria-live="polite"><div class="result-label">목표까지 남은 기간</div><strong id="saveResult">18개월</strong><div class="output-sub" id="saveDetail">추가 필요 금액 9,000,000원</div></div><p class="fine-print">※ 이자, 투자 수익, 세금은 제외한 단순 계산입니다.</p>
 </article>
-<article class="tool-card" id="subscription"><div class="card-top"><div class="card-icon blue-bg" aria-hidden="true">↘</div><div class="card-index">04 / SUBSCRIPTION</div></div><h3>구독료 절약 계산기</h3><p class="card-desc">구독 서비스 하나만 줄여도 얼마나 아낄까요?</p>
+<article class="tool-card" id="subscription"><div class="card-top"><div class="card-icon blue-bg" aria-hidden="true">↘</div><div class="card-index">04 / SUBSCRIPTION</div></div><h4>구독료 절약 계산기</h4><p class="card-desc">구독 서비스 하나만 줄여도 얼마나 아낄까요?</p>
 <div class="fields"><label for="cut">매월 줄일 구독료 <span>원</span></label><input id="cut" inputmode="numeric" type="number" min="0" value="15000"><label for="duration">절약할 기간 <span>개월</span></label><input id="duration" inputmode="numeric" type="number" min="1" value="12"></div>
 <div class="output" aria-live="polite"><div class="result-label">예상 누적 절약액</div><strong id="cutResult">180,000원</strong><div class="output-sub">같은 금액을 매달 절약한다고 가정합니다.</div></div>
 </article>
-</div>
+  </div>
+</section>
 </div></section>
 <section class="container" aria-labelledby="budget-guide-heading" style="padding:2px 0 52px"><div style="border:1px solid #e1e9df;background:#fff;border-radius:18px;padding:27px"><span class="section-kicker">MONEY GUIDE</span><h2 id="budget-guide-heading" style="font-size:clamp(22px,3.5vw,28px);letter-spacing:-.04em;margin:10px 0">월급 250만원, 생활비와 저축을 어떻게 나눌까요?</h2><p style="margin:0 0 14px;color:#5a7162;line-height:1.8">고정비 70만원 · 생활비 90만원 · 저축 70만원 · 예비비 20만원의 가상 예산표를 보면서 내 상황에 맞게 숫자를 조정해 보세요.</p><a href="salary-budget-guide.html" style="display:inline-block;color:#267568;font-weight:750;text-underline-offset:4px">월급 예산표 가이드 보기 →</a></div></section>
 <section class="benefits"><div class="container benefits-grid"><div><span class="benefit-icon">✓</span><h3>바로 사용할 수 있어요</h3><p>가입이나 앱 설치 없이 계산할 수 있습니다.</p></div><div><span class="benefit-icon">↺</span><h3>숫자를 바꾸면 즉시 반영</h3><p>여러 금액을 바꿔 보며 비교해 보세요.</p></div><div><span class="benefit-icon">⌁</span><h3>입력값은 기기에만</h3><p>계산을 위해 자체 서버에 입력값을 전송하지 않습니다.</p></div></div></section>
